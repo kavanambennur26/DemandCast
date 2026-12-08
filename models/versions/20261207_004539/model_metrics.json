@@ -1,0 +1,174 @@
+{
+    "split": {
+        "training_end": "2023-06-24",
+        "validation_end": "2023-10-12",
+        "test_start": "2023-10-13",
+        "training_rows": 51200,
+        "validation_rows": 11000,
+        "test_rows": 11000
+    },
+    "metrics": {
+        "XGBoost": {
+            "MAE": 20.3924337162538,
+            "RMSE": 26.960212604174554,
+            "WMAPE": 20.42340302192705,
+            "observations": 11000
+        },
+        "Seasonal Naive": {
+            "MAE": 42.55809090909091,
+            "RMSE": 54.49856962259735,
+            "WMAPE": 42.622722455505254,
+            "observations": 11000
+        },
+        "LSTM": {
+            "MAE": 30.721442117170856,
+            "RMSE": 39.50891320906354,
+            "WMAPE": 30.76809775446321,
+            "observations": 11000
+        },
+        "SARIMA (sample of 5 series)": {
+            "MAE": 43.305928763402044,
+            "RMSE": 53.50919503851366,
+            "WMAPE": 39.70305682497562,
+            "observations": 550
+        }
+    },
+    "validation_metrics": {
+        "XGBoost": {
+            "MAE": 20.400891618555242,
+            "RMSE": 28.083055384810937,
+            "WMAPE": 18.106092531007157,
+            "observations": 11000
+        },
+        "Seasonal Naive": {
+            "MAE": 45.89518181818182,
+            "RMSE": 59.19614468404632,
+            "WMAPE": 40.73265150683871,
+            "observations": 11000
+        }
+    },
+    "best_test_wmape_model": "XGBoost",
+    "xgboost_parameters": {
+        "n_estimators": 250,
+        "max_depth": 6,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.85,
+        "min_child_weight": 5,
+        "reg_lambda": 3.0
+    },
+    "hyperparameter_optimization": {
+        "enabled": true,
+        "candidates_tested": 6,
+        "search_results": [
+            {
+                "parameters": {
+                    "n_estimators": 200,
+                    "max_depth": 3,
+                    "learning_rate": 0.03,
+                    "subsample": 0.85,
+                    "colsample_bytree": 0.85,
+                    "min_child_weight": 3,
+                    "reg_lambda": 1.0
+                },
+                "validation_metrics": {
+                    "MAE": 28.225630446347324,
+                    "RMSE": 36.802106094059724,
+                    "WMAPE": 25.050663773085112,
+                    "observations": 11000
+                }
+            },
+            {
+                "parameters": {
+                    "n_estimators": 250,
+                    "max_depth": 4,
+                    "learning_rate": 0.05,
+                    "subsample": 0.85,
+                    "colsample_bytree": 0.85,
+                    "min_child_weight": 3,
+                    "reg_lambda": 1.0
+                },
+                "validation_metrics": {
+                    "MAE": 24.78742066782171,
+                    "RMSE": 32.88679918445911,
+                    "WMAPE": 21.999201829413114,
+                    "observations": 11000
+                }
+            },
+            {
+                "parameters": {
+                    "n_estimators": 300,
+                    "max_depth": 5,
+                    "learning_rate": 0.03,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "min_child_weight": 5,
+                    "reg_lambda": 2.0
+                },
+                "validation_metrics": {
+                    "MAE": 24.255973320007325,
+                    "RMSE": 32.3112365101421,
+                    "WMAPE": 21.527534461397995,
+                    "observations": 11000
+                }
+            },
+            {
+                "parameters": {
+                    "n_estimators": 350,
+                    "max_depth": 4,
+                    "learning_rate": 0.05,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.85,
+                    "min_child_weight": 2,
+                    "reg_lambda": 1.5
+                },
+                "validation_metrics": {
+                    "MAE": 23.59304727415605,
+                    "RMSE": 31.670437078873622,
+                    "WMAPE": 20.939177807589747,
+                    "observations": 11000
+                }
+            },
+            {
+                "parameters": {
+                    "n_estimators": 400,
+                    "max_depth": 5,
+                    "learning_rate": 0.03,
+                    "subsample": 0.85,
+                    "colsample_bytree": 0.9,
+                    "min_child_weight": 3,
+                    "reg_lambda": 2.0
+                },
+                "validation_metrics": {
+                    "MAE": 22.82511716634577,
+                    "RMSE": 30.7002046439366,
+                    "WMAPE": 20.257628498405982,
+                    "observations": 11000
+                }
+            },
+            {
+                "parameters": {
+                    "n_estimators": 250,
+                    "max_depth": 6,
+                    "learning_rate": 0.05,
+                    "subsample": 0.8,
+                    "colsample_bytree": 0.85,
+                    "min_child_weight": 5,
+                    "reg_lambda": 3.0
+                },
+                "validation_metrics": {
+                    "MAE": 20.400891618555242,
+                    "RMSE": 28.083055384810937,
+                    "WMAPE": 18.106092531007157,
+                    "observations": 11000
+                }
+            }
+        ]
+    },
+    "lstm_status": "trained",
+    "feature_count": 34,
+    "sarima_series_evaluated": 5,
+    "target_wmape_reduction": "15-20% versus baseline",
+    "target_verified": false,
+    "evaluation_note": "XGBoost validation metrics are used for candidate selection. The test partition is reserved for final reporting. This pipeline evaluates rolling one-step predictions, not a complete open-loop 14-day forecast."
+}

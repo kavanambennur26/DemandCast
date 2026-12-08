@@ -1,0 +1,113 @@
+[
+    {
+        "status": "Promoted",
+        "timestamp": "20261207_003112",
+        "trigger": "Monitoring-based",
+        "reasons": [
+            "Multiple input features show potential drift.",
+            "One or more features show high PSI drift.",
+            "One or more saved models exceed the WMAPE threshold."
+        ],
+        "baseline_wmape": 22.415286529646934,
+        "candidate_wmape": 22.415286529646934,
+        "validation_passed": true,
+        "version_path": "C:\\Users\\HP\\OneDrive\\Documents\\DemandCast\\models\\versions\\20261207_003112",
+        "artifacts": [
+            "xgboost_pipeline.joblib",
+            "lstm_model.pt"
+        ]
+    },
+    {
+        "status": "Promoted",
+        "timestamp": "20261207_003215",
+        "trigger": "Manual or scheduled request",
+        "reasons": [
+            "Retraining explicitly requested."
+        ],
+        "baseline_wmape": 22.415286529646934,
+        "candidate_wmape": 22.415286529646934,
+        "validation_passed": true,
+        "version_path": "C:\\Users\\HP\\OneDrive\\Documents\\DemandCast\\models\\versions\\20261207_003215",
+        "artifacts": [
+            "xgboost_pipeline.joblib",
+            "lstm_model.pt"
+        ]
+    },
+    {
+        "status": "Promoted",
+        "timestamp": "20261207_004539",
+        "trigger": "Manual or scheduled request",
+        "reasons": [
+            "Retraining explicitly requested."
+        ],
+        "validation": {
+            "passed": true,
+            "baseline_wmape": 20.129542872551582,
+            "candidate_wmape": 18.106092531007157,
+            "relative_improvement": 0.1005214253674672,
+            "minimum_required_improvement": 0.005
+        },
+        "candidate_parameters": {
+            "n_estimators": 250,
+            "max_depth": 6,
+            "learning_rate": 0.05,
+            "subsample": 0.8,
+            "colsample_bytree": 0.85,
+            "min_child_weight": 5,
+            "reg_lambda": 3.0
+        },
+        "version_path": "C:\\Users\\HP\\OneDrive\\Documents\\DemandCast\\models\\versions\\20261207_004539",
+        "backup_path": "C:\\Users\\HP\\OneDrive\\Documents\\DemandCast\\models\\versions\\backup_20261207_004539",
+        "production_model_changed": true
+    },
+    {
+        "status": "Rejected",
+        "timestamp": "20261208_164408_307077",
+        "trigger": "Monitoring-based",
+        "reasons": [
+            "Multiple input features show potential drift.",
+            "One or more features show high PSI drift.",
+            "Demand target distribution has changed.",
+            "One or more saved models exceed the WMAPE threshold."
+        ],
+        "data_quality": {
+            "status": "Healthy",
+            "rows": 76000,
+            "columns": 16,
+            "maximum_missing_rate": 0.0,
+            "duplicate_series_dates": 0
+        },
+        "validation": {
+            "passed": false,
+            "baseline_wmape": 20.42340302192705,
+            "candidate_wmape": 20.42340302192705,
+            "relative_improvement": 0.0,
+            "relative_improvement_percent": 0.0,
+            "minimum_required_improvement": 0.005,
+            "evaluation_partition": "test",
+            "test_start": "2023-10-13",
+            "test_end": "2024-01-30",
+            "observations": 11000,
+            "test_data_signature_verified": true
+        },
+        "candidate_parameters": {
+            "n_estimators": 250,
+            "max_depth": 6,
+            "learning_rate": 0.05,
+            "subsample": 0.8,
+            "colsample_bytree": 0.85,
+            "min_child_weight": 5,
+            "reg_lambda": 3.0
+        },
+        "artifact_status": {
+            "xgboost": true,
+            "lstm": true,
+            "metrics": true,
+            "predictions": true,
+            "sarima": true,
+            "test_data_signature": true,
+            "test_observations": 11000
+        },
+        "production_model_changed": false
+    }
+]

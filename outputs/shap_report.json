@@ -1,0 +1,74 @@
+{
+    "project": "DemandCast",
+    "model": "XGBoost",
+    "explainability_method": "SHAP TreeExplainer",
+    "sample_size": 500,
+    "original_feature_count": 34,
+    "transformed_feature_count": 67,
+    "top_10_features": [
+        {
+            "Feature": "num__Price",
+            "Mean Absolute SHAP": 18.1551456451416,
+            "Mean SHAP": 0.024785373359918594
+        },
+        {
+            "Feature": "num__demand_roll_mean_7",
+            "Mean Absolute SHAP": 11.116236686706543,
+            "Mean SHAP": 0.9163569211959839
+        },
+        {
+            "Feature": "num__Promotion",
+            "Mean Absolute SHAP": 10.890768051147461,
+            "Mean SHAP": -0.27745917439460754
+        },
+        {
+            "Feature": "cat__Category_Furniture",
+            "Mean Absolute SHAP": 8.039393424987793,
+            "Mean SHAP": 0.5890069603919983
+        },
+        {
+            "Feature": "cat__Category_Groceries",
+            "Mean Absolute SHAP": 7.265625,
+            "Mean SHAP": 0.5354253053665161
+        },
+        {
+            "Feature": "num__Discount",
+            "Mean Absolute SHAP": 3.392869234085083,
+            "Mean SHAP": -0.19817659258842468
+        },
+        {
+            "Feature": "num__demand_roll_mean_14",
+            "Mean Absolute SHAP": 2.4862194061279297,
+            "Mean SHAP": -0.24917832016944885
+        },
+        {
+            "Feature": "cat__Product ID_P0014",
+            "Mean Absolute SHAP": 1.9069807529449463,
+            "Mean SHAP": 0.4567473232746124
+        },
+        {
+            "Feature": "num__dayofyear",
+            "Mean Absolute SHAP": 1.7698304653167725,
+            "Mean SHAP": 0.7764075994491577
+        },
+        {
+            "Feature": "num__demand_lag_1",
+            "Mean Absolute SHAP": 1.7034155130386353,
+            "Mean SHAP": 0.2834407091140747
+        }
+    ],
+    "global_explainability": {
+        "summary_plot": "C:\\Users\\HP\\OneDrive\\Documents\\DemandCast\\outputs\\shap_summary.png",
+        "importance_plot": "C:\\Users\\HP\\OneDrive\\Documents\\DemandCast\\outputs\\shap_importance.png",
+        "importance_csv": "C:\\Users\\HP\\OneDrive\\Documents\\DemandCast\\outputs\\shap_feature_importance.csv"
+    },
+    "local_explainability": {
+        "plot": "C:\\Users\\HP\\OneDrive\\Documents\\DemandCast\\outputs\\shap_local_explanation.png",
+        "feature_values": "C:\\Users\\HP\\OneDrive\\Documents\\DemandCast\\outputs\\shap_local_explanation.csv"
+    },
+    "limitations": [
+        "SHAP explanations describe the fitted model, not causality.",
+        "Global importance is calculated on the sampled dataset.",
+        "Categorical variables may appear as multiple encoded features."
+    ]
+}

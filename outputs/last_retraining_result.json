@@ -1,0 +1,50 @@
+{
+    "status": "Rejected",
+    "timestamp": "20261208_164408_307077",
+    "trigger": "Monitoring-based",
+    "reasons": [
+        "Multiple input features show potential drift.",
+        "One or more features show high PSI drift.",
+        "Demand target distribution has changed.",
+        "One or more saved models exceed the WMAPE threshold."
+    ],
+    "data_quality": {
+        "status": "Healthy",
+        "rows": 76000,
+        "columns": 16,
+        "maximum_missing_rate": 0.0,
+        "duplicate_series_dates": 0
+    },
+    "validation": {
+        "passed": false,
+        "baseline_wmape": 20.42340302192705,
+        "candidate_wmape": 20.42340302192705,
+        "relative_improvement": 0.0,
+        "relative_improvement_percent": 0.0,
+        "minimum_required_improvement": 0.005,
+        "evaluation_partition": "test",
+        "test_start": "2023-10-13",
+        "test_end": "2024-01-30",
+        "observations": 11000,
+        "test_data_signature_verified": true
+    },
+    "candidate_parameters": {
+        "n_estimators": 250,
+        "max_depth": 6,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.85,
+        "min_child_weight": 5,
+        "reg_lambda": 3.0
+    },
+    "artifact_status": {
+        "xgboost": true,
+        "lstm": true,
+        "metrics": true,
+        "predictions": true,
+        "sarima": true,
+        "test_data_signature": true,
+        "test_observations": 11000
+    },
+    "production_model_changed": false
+}

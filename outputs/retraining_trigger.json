@@ -1,0 +1,19 @@
+{
+    "project": "DemandCast",
+    "retraining_recommended": true,
+    "reasons": [
+        "Multiple input features show potential drift.",
+        "One or more features show high PSI drift.",
+        "Demand target distribution has changed.",
+        "One or more saved models exceed the WMAPE threshold."
+    ],
+    "generated_at": "2026-12-08T17:08:59.151643",
+    "automatic_retraining_requested": false,
+    "automatic_retraining_executed": false,
+    "retraining_execution": {
+        "requested": false,
+        "attempted": false,
+        "status": "Not requested",
+        "production_model_changed": false
+    }
+}

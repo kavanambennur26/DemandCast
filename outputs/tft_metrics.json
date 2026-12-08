@@ -1,0 +1,175 @@
+{
+    "model": "Temporal Fusion Transformer",
+    "status": "trained_and_evaluated",
+    "encoder_days": 28,
+    "forecast_horizon_days": 14,
+    "quantiles": [
+        0.1,
+        0.5,
+        0.9
+    ],
+    "training_cutoff_time_idx": 511,
+    "validation_cutoff_time_idx": 621,
+    "test_forecast_windows": 9700,
+    "overall_test_metrics": {
+        "MAE": 32.864731539247316,
+        "RMSE": 41.36937589738245,
+        "WMAPE": 32.44808663768717
+    },
+    "baseline_model": "7-day Seasonal Naive",
+    "baseline_test_metrics": {
+        "MAE": 44.918910162002945,
+        "RMSE": 57.02472669887162,
+        "WMAPE": 44.349447579286064
+    },
+    "relative_wmape_improvement_percent": 26.835420938044706,
+    "target_required_minimum_percent": 15.0,
+    "target_verified": true,
+    "horizon_metrics": {
+        "day_1": {
+            "MAE": 33.93909985099871,
+            "RMSE": 42.59250608653885,
+            "WMAPE": 34.43082167853766
+        },
+        "day_2": {
+            "MAE": 33.761869166659324,
+            "RMSE": 42.39649482164757,
+            "WMAPE": 34.09249608487627
+        },
+        "day_3": {
+            "MAE": 33.548588545494475,
+            "RMSE": 42.11083901802632,
+            "WMAPE": 33.79575045656548
+        },
+        "day_4": {
+            "MAE": 33.48556657653494,
+            "RMSE": 42.05495116187918,
+            "WMAPE": 33.526697266996514
+        },
+        "day_5": {
+            "MAE": 33.34480938547665,
+            "RMSE": 41.878617316941394,
+            "WMAPE": 33.248491590251284
+        },
+        "day_6": {
+            "MAE": 33.17911887021409,
+            "RMSE": 41.70775312917671,
+            "WMAPE": 32.94102656378246
+        },
+        "day_7": {
+            "MAE": 32.932136498284095,
+            "RMSE": 41.423755268001855,
+            "WMAPE": 32.61273343883162
+        },
+        "day_8": {
+            "MAE": 32.78772777046125,
+            "RMSE": 41.25659208076734,
+            "WMAPE": 32.33339359042263
+        },
+        "day_9": {
+            "MAE": 32.66249757786387,
+            "RMSE": 41.14172685628043,
+            "WMAPE": 32.04019118414299
+        },
+        "day_10": {
+            "MAE": 32.51030652704927,
+            "RMSE": 40.98715014575111,
+            "WMAPE": 31.758961527932776
+        },
+        "day_11": {
+            "MAE": 32.32567612716832,
+            "RMSE": 40.76041814002942,
+            "WMAPE": 31.418837775417437
+        },
+        "day_12": {
+            "MAE": 32.067966135555935,
+            "RMSE": 40.454369978278976,
+            "WMAPE": 31.040865497406696
+        },
+        "day_13": {
+            "MAE": 31.78444928159419,
+            "RMSE": 40.15895883040356,
+            "WMAPE": 30.63165687517336
+        },
+        "day_14": {
+            "MAE": 31.776429236107266,
+            "RMSE": 40.14648944200434,
+            "WMAPE": 30.682640547954964
+        }
+    },
+    "baseline_horizon_metrics": {
+        "day_1": {
+            "MAE": 42.635463917525776,
+            "RMSE": 54.601338679257765,
+            "WMAPE": 43.25318178062578
+        },
+        "day_2": {
+            "MAE": 42.52082474226804,
+            "RMSE": 54.47463800308369,
+            "WMAPE": 42.93722731687614
+        },
+        "day_3": {
+            "MAE": 42.69762886597938,
+            "RMSE": 54.635718651604826,
+            "WMAPE": 43.01219433672653
+        },
+        "day_4": {
+            "MAE": 42.80422680412371,
+            "RMSE": 54.75719319126544,
+            "WMAPE": 42.85680370764133
+        },
+        "day_5": {
+            "MAE": 42.94082474226804,
+            "RMSE": 54.866277927414096,
+            "WMAPE": 42.816788478736854
+        },
+        "day_6": {
+            "MAE": 43.10319587628866,
+            "RMSE": 55.00079193431729,
+            "WMAPE": 42.79388870749664
+        },
+        "day_7": {
+            "MAE": 43.18896907216495,
+            "RMSE": 55.09844703781933,
+            "WMAPE": 42.77008677896886
+        },
+        "day_8": {
+            "MAE": 46.79536082474227,
+            "RMSE": 58.979724805600185,
+            "WMAPE": 46.14692516495024
+        },
+        "day_9": {
+            "MAE": 46.72773195876289,
+            "RMSE": 58.91564037174145,
+            "WMAPE": 45.837445896201615
+        },
+        "day_10": {
+            "MAE": 46.868556701030926,
+            "RMSE": 59.069112936396664,
+            "WMAPE": 45.78537848910517
+        },
+        "day_11": {
+            "MAE": 47.057938144329896,
+            "RMSE": 59.25412683005086,
+            "WMAPE": 45.73781283911675
+        },
+        "day_12": {
+            "MAE": 47.16783505154639,
+            "RMSE": 59.383940346982875,
+            "WMAPE": 45.657102712714156
+        },
+        "day_13": {
+            "MAE": 47.311237113402065,
+            "RMSE": 59.48188236679222,
+            "WMAPE": 45.59530255686758
+        },
+        "day_14": {
+            "MAE": 47.04494845360825,
+            "RMSE": 59.225118312885265,
+            "WMAPE": 45.42559619502299
+        }
+    },
+    "checkpoint": "C:\\Users\\HP\\OneDrive\\Documents\\DemandCast\\models\\tft_model.ckpt",
+    "forecast_file": "C:\\Users\\HP\\OneDrive\\Documents\\DemandCast\\outputs\\tft_forecasts.csv",
+    "note": "TFT and seasonal-naive baseline are evaluated on identical rolling 14-day test forecast windows. The baseline repeats the corresponding weekday from the last observed 7-day period. Overlapping forecast windows are evaluated separately."
+}

@@ -1,0 +1,68 @@
+Feature,Mean Absolute SHAP,Mean SHAP
+num__Price,18.155146,0.024785373
+num__demand_roll_mean_7,11.116237,0.9163569
+num__Promotion,10.890768,-0.27745917
+cat__Category_Furniture,8.039393,0.58900696
+cat__Category_Groceries,7.265625,0.5354253
+num__Discount,3.3928692,-0.1981766
+num__demand_roll_mean_14,2.4862194,-0.24917832
+cat__Product ID_P0014,1.9069808,0.45674732
+num__dayofyear,1.7698305,0.7764076
+num__demand_lag_1,1.7034155,0.2834407
+cat__Category_Toys,1.6902179,0.26827225
+cat__Category_Electronics,1.5606365,0.19676057
+cat__Product ID_P0011,1.2886252,0.21958818
+cat__Seasonality_Summer,0.99243474,0.08986526
+cat__Product ID_P0009,0.75534874,0.098801926
+cat__Store ID_S001,0.7242895,-0.02942716
+cat__Product ID_P0001,0.7036773,-0.29926035
+cat__Product ID_P0002,0.6983089,-0.25815898
+cat__Product ID_P0005,0.6396772,0.08846313
+cat__Store ID_S004,0.58330375,-0.072147675
+cat__Region_North,0.58170295,-0.0020876008
+num__weekofyear,0.58145124,0.2639908
+cat__Product ID_P0015,0.5284875,0.11273219
+num__month_sin,0.523668,-0.05203506
+num__demand_lag_7,0.5182004,-0.06855785
+cat__Store ID_S002,0.47701597,0.07697735
+cat__Product ID_P0012,0.4683065,-0.22866406
+cat__Product ID_P0013,0.42439213,0.12523207
+num__demand_ratio_7_28,0.41985303,0.16063924
+cat__Store ID_S005,0.40634426,-0.13586162
+cat__Product ID_P0004,0.40397632,0.008657125
+num__demand_roll_mean_28,0.38286525,0.06526861
+cat__Product ID_P0018,0.36832294,0.06449061
+cat__Product ID_P0016,0.34136984,0.03918411
+cat__Store ID_S003,0.32614693,0.06208645
+cat__Product ID_P0006,0.31797528,0.037916973
+cat__Product ID_P0010,0.28775764,-0.07658191
+num__demand_roll_std_14,0.2656381,0.0043189204
+num__demand_change_7d,0.2510605,-0.017305315
+cat__Category_Clothing,0.24761842,-0.06396042
+cat__Product ID_P0008,0.24259165,-0.036070492
+cat__Product ID_P0019,0.23750877,-0.019780772
+num__demand_roll_std_28,0.22640458,-0.0326291
+num__month_cos,0.20724966,-0.02987494
+cat__Product ID_P0003,0.20536603,0.06214364
+cat__Product ID_P0017,0.17145973,-0.043637
+num__demand_lag_28,0.15228392,-0.022030475
+num__day,0.141535,-0.022603296
+num__month,0.13966802,0.09877537
+cat__Product ID_P0007,0.13463275,0.0013540867
+cat__Seasonality_Spring,0.12372036,-0.06940631
+cat__Product ID_P0020,0.11647637,-0.032285918
+num__demand_roll_std_7,0.10877944,0.01665838
+num__year,0.10055453,0.07720257
+cat__Region_South,0.0918104,0.021103762
+cat__Region_West,0.078671806,-0.011182985
+cat__Seasonality_Autumn,0.060849898,0.0014646354
+num__weekday_sin,0.048357427,-0.0075848666
+num__demand_lag_14,0.036237676,0.01158295
+cat__Seasonality_Winter,0.01944845,-0.0029270856
+cat__Region_East,0.015706055,-0.0010220987
+num__dayofweek,0.0095220385,-0.00050328363
+num__weekday_cos,0.0067613614,0.00081066793
+num__is_weekend,0.0057748496,-0.0009888294
+num__is_holiday,0.002860463,-0.00067080674
+num__macroeconomic_data_available,0.0,0.0
+num__web_search_trend_available,0.0,0.0

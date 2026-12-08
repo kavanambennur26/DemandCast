@@ -1,0 +1,46 @@
+{
+    "project": "DemandCast",
+    "module": "Inventory Intelligence",
+    "total_store_product_pairs": 100,
+    "forecast_horizon_days": 14,
+    "lead_time_days": 7,
+    "service_level_z": 1.645,
+    "risk_distribution": {
+        "High": 86,
+        "Low": 14
+    },
+    "critical_items": 0,
+    "high_risk_items": 86,
+    "medium_risk_items": 0,
+    "low_risk_items": 14,
+    "total_recommended_order_units": 74759.41,
+    "total_excess_inventory_units": 0.0,
+    "forecast_sources": {
+        "Live TFT API forecast": 100
+    },
+    "forecast_validation": {
+        "live_forecast_file": "C:\\Users\\HP\\OneDrive\\Documents\\DemandCast\\outputs\\live_tft_forecasts.csv",
+        "historical_forecast_file": "C:\\Users\\HP\\OneDrive\\Documents\\DemandCast\\outputs\\tft_forecasts.csv",
+        "live_forecast_combinations": 100,
+        "historical_tft_combinations": 0,
+        "historical_average_fallback_combinations": 0,
+        "forecast_origins": [
+            "2024-01-30"
+        ],
+        "freshness_rule": "Forecast origin must equal the latest available historical date for each store-product combination.",
+        "origin_calculation": "Forecast Date minus Horizon Day. Horizon Day 1 is the day after forecast origin."
+    },
+    "files": {
+        "recommendations": "C:\\Users\\HP\\OneDrive\\Documents\\DemandCast\\outputs\\inventory_recommendations.csv"
+    },
+    "limitations": [
+        "Lead time is a configurable assumption.",
+        "Safety stock uses historical demand variability.",
+        "TFT P50 forecasts are used only after structural and freshness validation.",
+        "Historical average demand is used when a valid current TFT forecast is unavailable.",
+        "Future inventory and other unknown covariates depend on assumptions made by the forecasting API.",
+        "Supplier constraints and minimum order quantities are not supplied.",
+        "Recommendations are planning estimates, not actual purchase orders.",
+        "Forecasts based on old historical data are not treated as current forecasts."
+    ]
+}

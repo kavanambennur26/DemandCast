@@ -1,0 +1,25 @@
+{
+    "version": "20261207_004539",
+    "created_at": "2026-12-07T00:47:14.063053",
+    "model": "XGBoost",
+    "validation_metrics": {
+        "MAE": 20.400891618555242,
+        "RMSE": 28.083055384810937,
+        "WMAPE": 18.106092531007157,
+        "observations": 11000
+    },
+    "parameters": {
+        "n_estimators": 250,
+        "max_depth": 6,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.85,
+        "min_child_weight": 5,
+        "reg_lambda": 3.0
+    },
+    "artifacts": [
+        "xgboost_pipeline.joblib",
+        "lstm_model.pt"
+    ],
+    "status": "Candidate validated"
+}
