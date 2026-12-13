@@ -1829,7 +1829,7 @@ elif page == "API Status":
 
             response = requests.get(
                 f"{API_URL}/health",
-                timeout=10
+                timeout=60
             )
 
             st.metric(
