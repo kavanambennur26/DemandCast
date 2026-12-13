@@ -2,14 +2,32 @@
 
 DemandCast is a machine-learning platform for retail and FMCG demand forecasting, inventory planning, explainable AI, and model monitoring.
 
-It combines statistical forecasting, XGBoost, LSTM and Temporal Fusion Transformer (TFT) models with a FastAPI service and Streamlit dashboard.
+It combines statistical forecasting, XGBoost, LSTM, and Temporal Fusion Transformer (TFT) models with a FastAPI backend and Streamlit dashboard.
+
+## Live Deployment
+
+| Component | Deployment |
+|---|---|
+| Streamlit Dashboard | [Open DemandCast](https://demandcast-ucdspwmm234tmpm55bon37.streamlit.app/) |
+| FastAPI Backend | [Open API](https://demandcast-api-kamh.onrender.com) |
+| API Health Check | [Check API Health](https://demandcast-api-kamh.onrender.com/health) |
+| API Documentation | [Swagger UI](https://demandcast-api-kamh.onrender.com/docs) |
+
+**Deployment architecture:**
+
+- Streamlit Community Cloud hosts the interactive dashboard.
+- Render hosts the FastAPI backend using Docker.
+- The dashboard communicates with the backend through the configured `DEMANDCAST_API_URL` environment variable.
+- Forecasting models and project data are packaged with the backend deployment.
+
+**Free-tier hosting note:** The Render free service may spin down after inactivity. The first request after a period of inactivity can take longer while the service starts.
 
 ## Key Features
 
 - Multi-horizon demand forecasting with a 14-day TFT forecast horizon.
 - XGBoost demand prediction with chronological evaluation.
 - LSTM and SARIMA benchmarking.
-- Probabilistic TFT forecasts with P10, P50 and P90 quantiles.
+- Probabilistic TFT forecasts with P10, P50, and P90 quantiles.
 - SHAP-based model explainability.
 - Inventory intelligence and replenishment recommendations.
 - Stockout-risk classification.
@@ -17,11 +35,11 @@ It combines statistical forecasting, XGBoost, LSTM and Temporal Fusion Transform
 - Forecast performance monitoring.
 - Candidate-model validation and guarded automatic retraining.
 - FastAPI prediction and forecasting endpoints.
-- Streamlit dashboard for forecasting, inventory, monitoring and model performance.
+- Streamlit dashboard for forecasting, inventory, monitoring, and model performance.
 
 ## Technology Stack
 
-- Python
+- Python 3.12
 - Pandas and NumPy
 - Scikit-learn and XGBoost
 - PyTorch and PyTorch Forecasting
@@ -29,6 +47,9 @@ It combines statistical forecasting, XGBoost, LSTM and Temporal Fusion Transform
 - FastAPI and Uvicorn
 - Streamlit
 - Matplotlib and Seaborn
+- Docker
+- Render
+- Streamlit Community Cloud
 
 ## Project Structure
 
@@ -101,7 +122,7 @@ pip install -r requirements.txt
 
 Place the dataset in `data/demand_forecasting.csv`.
 
-## Running the Project
+## Running the Project Locally
 
 ### 1. Train and evaluate forecasting models
 
@@ -145,7 +166,7 @@ streamlit run app.py
 python -m uvicorn api:app --host 127.0.0.1 --port 8000
 ```
 
-API documentation:
+Local API documentation:
 
 http://127.0.0.1:8000/docs
 
@@ -158,6 +179,42 @@ http://127.0.0.1:8000/docs
 | `/model/info` | Model availability and information |
 | `/predict` | XGBoost predictions |
 | `/forecast/14-day` | TFT multi-horizon forecasts |
+
+## Cloud Deployment
+
+### Streamlit Community Cloud
+
+1. Connect the GitHub repository to Streamlit Community Cloud.
+2. Select `app.py` as the application entry point.
+3. Configure the following application secret:
+
+```toml
+DEMANDCAST_API_URL = "https://demandcast-api-kamh.onrender.com"
+```
+
+4. Deploy the dashboard.
+
+### Render – FastAPI Backend
+
+The backend is deployed on Render using the repository's Dockerfile.
+
+The Dockerfile starts the FastAPI application with Uvicorn on port 8000.
+
+```dockerfile
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 8000
+CMD ["python", "-m", "uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]
+```
+
+The deployed backend health endpoint is:
+
+https://demandcast-api-kamh.onrender.com/health
+
+A healthy response confirms that the API service is running and that the configured XGBoost model, TFT model, and dataset are available.
 
 ## Model Performance
 
@@ -215,26 +272,27 @@ SHAP is used to analyze feature contributions and provide global and local model
 
 Generated reports include feature-importance data and visual explanations.
 
-## Limitations and Deployment Status
+## Limitations
 
 - The available dataset ends in January 2024. Generated forecasts are based on historical data and should not be treated as current real-world demand predictions.
 - External web-search trends and macroeconomic indicators are not connected to live data sources.
 - Future unknown covariates may require persistence assumptions or supplied future values.
 - Holiday features depend on the configured market calendar.
-- AWS deployment has not been completed.
-- Docker deployment has not been verified.
 - Forecast performance depends on the dataset and evaluation methodology.
+- The free-tier Render service may experience cold starts after inactivity.
 
 ## Future Improvements
 
 - Integrate live external economic and web-trend data.
-- Deploy the API and dashboard on AWS.
 - Configure cloud-based storage and scheduled monitoring.
 - Add production-grade authentication and access controls.
 - Monitor real-world forecasting performance as new observations arrive.
+- Explore additional cloud infrastructure and scaling options.
 
 ## Project Status
 
-DemandCast has working local forecasting, inventory intelligence, explainability, monitoring, retraining safeguards, API and dashboard components.
+DemandCast includes working forecasting, inventory intelligence, explainability, monitoring, retraining safeguards, API, and dashboard components.
 
-Cloud deployment and live external data integration remain outstanding.
+The FastAPI backend is deployed on Render, and the Streamlit dashboard is deployed on Streamlit Community Cloud.
+
+The deployed API health check has been verified successfully.
